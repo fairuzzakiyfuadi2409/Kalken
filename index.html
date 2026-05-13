@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kalkulator Keuangan</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#667eea" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Kalkulator Keuangan" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+</head>
+<body>
+
+  <!-- ══════════════ HALAMAN LOGIN ══════════════ -->
+  <div id="login-page" class="login-page">
+    <div class="login-box">
+      <div class="login-logo">
+        <img src="icon.svg" alt="Logo" width="80" height="80" />
+      </div>
+      <h2 class="login-title">Kalkulator Keuangan</h2>
+      <p class="login-sub">Masuk untuk melanjutkan</p>
+
+      <div id="login-error" class="login-error" style="display:none;">
+        Username atau password salah.
+      </div>
+
+      <div class="form-group">
+        <label class="input-label">Username</label>
+        <input type="text" id="login-username" placeholder="Masukkan username" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label class="input-label">Password</label>
+        <div class="password-wrap">
+          <input type="password" id="login-password" placeholder="Masukkan password" autocomplete="current-password" />
+          <button type="button" class="toggle-pw" onclick="togglePassword()">👁</button>
+        </div>
+      </div>
+
+      <button class="add-btn" onclick="doLogin()">Masuk</button>
+
+      <p class="login-hint">Default: <b>admin</b> / <b>1234</b></p>
+    </div>
+  </div>
+
+  <!-- ══════════════ HALAMAN UTAMA ══════════════ -->
+  <div id="main-page" class="container" style="display:none;">
+
+    <!-- Header -->
+    <div class="app-header">
+      <div class="header-top">
+        <div></div>
+        <h1>💰 Kalkulator Keuangan</h1>
+        <button class="logout-btn" onclick="doLogout()" title="Keluar">⏻</button>
+      </div>
+      <p class="subtitle">Catat pemasukan &amp; pengeluaranmu</p>
+    </div>
+
+    <!-- Ringkasan -->
+    <div class="summary">
+      <div class="card income-card">
+        <div class="card-label">Pemasukan</div>
+        <h2 id="total-income">Rp 0</h2>
+      </div>
+      <div class="card balance-card">
+        <div class="card-label">Saldo</div>
+        <h2 id="balance">Rp 0</h2>
+      </div>
+      <div class="card expense-card">
+        <div class="card-label">Keluar</div>
+        <h2 id="total-expense">Rp 0</h2>
+      </div>
+    </div>
+
+    <!-- Form Tambah Transaksi -->
+    <div class="form-section">
+      <div class="section-title">Tambah Transaksi</div>
+      <div class="form-group">
+        <input type="text" id="desc" placeholder="Deskripsi (contoh: Gaji, Makan)" />
+      </div>
+      <div class="form-group">
+        <input type="number" id="amount" placeholder="Jumlah (Rp)" min="1" />
+      </div>
+      <div class="form-group radio-group">
+        <label>
+          <input type="radio" name="type" value="income" checked />
+          <span>✅ Pemasukan</span>
+        </label>
+        <label>
+          <input type="radio" name="type" value="expense" />
+          <span>🔴 Pengeluaran</span>
+        </label>
+      </div>
+      <button class="add-btn" onclick="addTransaction()">+ Tambah Transaksi</button>
+    </div>
+
+    <!-- Riwayat Transaksi -->
+    <div class="history-section">
+      <div class="section-title">Riwayat Transaksi</div>
+      <ul id="transaction-list">
+        <li class="empty-msg">Belum ada transaksi.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>
